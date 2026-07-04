@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>📝 任务管理器</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     登录/注册页
+     ═══════════════════════════════════════ -->
+<div class="page" id="authPage">
+  <div class="auth-card">
+    <h1>📝 任务管理器</h1>
+    <p class="auth-subtitle" id="authSubtitle">登录你的账户</p>
+
+    <form id="authForm">
+      <input type="text" id="authUsername" placeholder="用户名" autocomplete="username" required minlength="2">
+      <input type="password" id="authPassword" placeholder="密码" autocomplete="current-password" required minlength="4">
+      <p class="auth-error" id="authError"></p>
+      <button type="submit" class="btn-primary" id="authSubmit">登 录</button>
+    </form>
+
+    <p class="auth-switch">
+      <span id="authSwitchText">还没有账户？</span>
+      <a href="#" id="authSwitchLink">注册</a>
+    </p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     主界面（默认隐藏）
+     ═══════════════════════════════════════ -->
+<div class="page" id="mainPage" style="display:none;">
+  <div class="app">
+
+    <!-- 顶栏 -->
+    <header>
+      <h2>📝 我的任务</h2>
+      <div class="header-right">
+        <span class="user-badge" id="userBadge"></span>
+        <button class="btn-text" id="btnLogout">退出</button>
+      </div>
+    </header>
+
+    <!-- 筛选栏 -->
+    <nav class="filters">
+      <button class="filter-btn active" data-status="all">全部</button>
+      <button class="filter-btn" data-status="todo">📋 待办</button>
+      <button class="filter-btn" data-status="in-progress">🔄 进行中</button>
+      <button class="filter-btn" data-status="done">✅ 已完成</button>
+      <span class="spacer"></span>
+      <button class="btn-primary btn-sm" id="btnAdd">＋ 新建任务</button>
+    </nav>
+
+    <!-- 任务列表 -->
+    <div class="task-list" id="taskList">
+      <p class="empty-msg">还没有任务，点「新建任务」开始吧 🚀</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     任务编辑弹窗
+     ═══════════════════════════════════════ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <h3 id="modalTitle">新建任务</h3>
+    <form id="taskForm">
+      <label>标题 <span style="color:#ff4757;">*</span></label>
+      <input type="text" id="taskTitle" placeholder="任务标题" required>
+
+      <label>描述</label>
+      <textarea id="taskDesc" rows="3" placeholder="详细描述（可选）"></textarea>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>优先级</label>
+          <select id="taskPriority">
+            <option value="high">🔴 高</option>
+            <option value="medium" selected>🟡 中</option>
+            <option value="low">🟢 低</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>状态</label>
+          <select id="taskStatus">
+            <option value="todo">📋 待办</option>
+            <option value="in-progress">🔄 进行中</option>
+            <option value="done">✅ 已完成</option>
+          </select>
+        </div>
+      </div>
+
+      <label>截止日期</label>
+      <input type="date" id="taskDueDate">
+
+      <div class="form-actions">
+        <button type="button" class="btn-text" id="btnCancel">取消</button>
+        <button type="button" class="btn-danger btn-sm" id="btnDeleteTask" style="display:none;">🗑 删除</button>
+        <button type="submit" class="btn-primary">保存</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
